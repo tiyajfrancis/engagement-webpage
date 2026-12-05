@@ -1035,7 +1035,7 @@
   }
   .hero .section-inner{
     width:min(1100px,100%);
-    padding:clamp(111px,12.5vw,175px) clamp(16px,4vw,48px) clamp(145px,15vw,220px);
+    padding:clamp(111px,12.5vw,175px) clamp(16px,4vw,48px) clamp(86px,9vw,145px);
   }
   .hero .hero-invitation{
     position:relative;
@@ -1139,6 +1139,118 @@
     letter-spacing:.16em;
     text-transform:uppercase;
     white-space:nowrap;
+  }
+  /* Page 1 keeps the existing centered editorial system, with the date countdown replacing the photo as the closing focal point. */
+  .hero .hero-countdown-block{
+    width:min(820px,100%);
+    margin:clamp(30px,4.5vw,52px) auto 0;
+  }
+  .hero .countdown-heading{
+    margin:0 auto clamp(15px,2vw,22px);
+    color:#F8EADB;
+    font:600 clamp(13px,1.7vw,19px)/1.5 "Cormorant Garamond",serif;
+    letter-spacing:.16em;
+    text-align:center;
+    text-transform:uppercase;
+  }
+  .hero .countdown{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:clamp(7px,2vw,22px);
+    width:100%;
+    margin:0 auto;
+  }
+  .hero .count-item{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:clamp(8px,1.3vw,13px);
+    min-width:0;
+    padding:0;
+    background:none;
+    border:0;
+    border-radius:0;
+  }
+  .hero .count-label{
+    order:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:0;
+    color:#F8EADB;
+    font:500 clamp(12px,1.7vw,19px)/1.15 "Cormorant Garamond",serif;
+    letter-spacing:.045em;
+    text-transform:uppercase;
+  }
+  .hero .flip-card{
+    order:0;
+    position:relative;
+    isolation:isolate;
+    display:grid;
+    place-items:center;
+    width:100%;
+    aspect-ratio:1.08;
+    border:1px solid rgba(240,211,172,.65);
+    border-radius:clamp(8px,1.4vw,16px);
+    background:linear-gradient(to bottom,#FFF7EB 0%,#FBEAD5 49.6%,#F5DDC1 50.4%,#F8E8D4 100%);
+    box-shadow:0 10px 17px rgba(22,31,20,.22),0 3px 5px rgba(22,31,20,.14),inset 0 1px rgba(255,255,255,.72);
+  }
+  .hero .flip-card::before{
+    content:"";
+    position:absolute;
+    z-index:2;
+    left:0;
+    right:0;
+    top:50%;
+    height:1px;
+    background:rgba(117,78,48,.55);
+    box-shadow:0 -1px 0 rgba(255,250,242,.6);
+    pointer-events:none;
+  }
+  .hero .count-number{
+    display:block;
+    position:relative;
+    z-index:1;
+    color:#89502D;
+    font:500 clamp(34px,8.9vw,89px)/1 "Cormorant Garamond",serif;
+    font-variant-numeric:lining-nums tabular-nums;
+    letter-spacing:-.035em;
+    white-space:nowrap;
+  }
+  .hero .flip-hinge{
+    position:absolute;
+    z-index:3;
+    top:50%;
+    width:clamp(3px,.5vw,6px);
+    height:clamp(10px,1.5vw,17px);
+    transform:translateY(-50%);
+    border-radius:999px;
+    background:linear-gradient(to right,#98673C,#E7C49B,#9C6C42);
+    border:1px solid rgba(131,84,48,.38);
+    box-shadow:0 1px 2px rgba(91,57,32,.2);
+    pointer-events:none;
+  }
+  .hero .flip-hinge--left{left:-2px}
+  .hero .flip-hinge--right{right:-2px}
+  html[lang="ml"] .hero .countdown-heading{
+    font:500 clamp(12px,1.6vw,17px)/1.65 "Noto Sans Malayalam",sans-serif;
+    letter-spacing:normal;
+    text-transform:none;
+  }
+  html[lang="ml"] .hero .count-label{
+    font:500 clamp(10px,1.6vw,17px)/1.45 "Noto Sans Malayalam",sans-serif;
+    letter-spacing:normal;
+    text-transform:none;
+  }
+  @media(max-width:760px){
+    .hero .hero-countdown-block{margin-top:clamp(27px,6vw,38px)}
+    .hero .countdown{gap:clamp(5px,1.7vw,10px)}
+    .hero .count-label{font-size:clamp(10px,3vw,14px)}
+    .hero .count-number{font-size:clamp(26px,8.9vw,42px)}
+    html[lang="ml"] .hero .count-label{font-size:clamp(9px,2.8vw,12px)}
+  }
+  @media(max-width:360px){
+    .hero .countdown{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:13px}
   }
   .hero .hero-polaroid{
     position:relative;
@@ -1532,14 +1644,27 @@
         <div class="divider hero-date-divider reveal" aria-hidden="true"><span>♡</span></div>
         <p class="hero-event-time reveal" data-i18n="timeLine">Sunday at 12:00 PM</p>
 
-        <figure class="hero-polaroid reveal">
-          <span class="hero-polaroid-tape" aria-hidden="true"></span>
-          <div class="hero-photo-stage" role="img" aria-label="Arathy and Pranav together, including a pose showing Arathy's ring">
-            <img class="hero-photo hero-photo--first" src="assets/couple-frame-2.jpeg" width="793" height="992" alt="Arathy and Pranav showing the ring" fetchpriority="high">
-            <img class="hero-photo hero-photo--ring" src="assets/couple-frame-1.jpeg" width="793" height="992" alt="" aria-hidden="true" loading="eager">
+        <div class="hero-countdown-block reveal">
+          <p class="countdown-heading" data-i18n="countdownIntro">Countdown to our day</p>
+          <div class="countdown" id="countdown" aria-label="Countdown to the engagement" aria-live="off">
+            <div class="count-item">
+              <span class="count-label" data-i18n="days">Days</span>
+              <span class="flip-card"><span class="count-number" id="days">—</span><span class="flip-hinge flip-hinge--left" aria-hidden="true"></span><span class="flip-hinge flip-hinge--right" aria-hidden="true"></span></span>
+            </div>
+            <div class="count-item">
+              <span class="count-label" data-i18n="hours">Hours</span>
+              <span class="flip-card"><span class="count-number" id="hours">—</span><span class="flip-hinge flip-hinge--left" aria-hidden="true"></span><span class="flip-hinge flip-hinge--right" aria-hidden="true"></span></span>
+            </div>
+            <div class="count-item">
+              <span class="count-label" data-i18n="minutes">Minutes</span>
+              <span class="flip-card"><span class="count-number" id="minutes">—</span><span class="flip-hinge flip-hinge--left" aria-hidden="true"></span><span class="flip-hinge flip-hinge--right" aria-hidden="true"></span></span>
+            </div>
+            <div class="count-item">
+              <span class="count-label" data-i18n="seconds">Seconds</span>
+              <span class="flip-card"><span class="count-number" id="seconds">—</span><span class="flip-hinge flip-hinge--left" aria-hidden="true"></span><span class="flip-hinge flip-hinge--right" aria-hidden="true"></span></span>
+            </div>
           </div>
-          <figcaption class="hero-photo-caption reveal" data-i18n="storyKicker">Two main characters. One shared storyline.</figcaption>
-        </figure>
+        </div>
       </div>
     </div>
   </section>
@@ -1561,46 +1686,6 @@
         <img src="assets/couple-traditional-portrait.jpeg" width="1122" height="1402" alt="Arathy and Pranav in traditional engagement outfits holding a map" loading="lazy">
         <figcaption class="collage-caption" data-i18n="collageCaption">A new chapter together</figcaption>
       </figure>
-    </div>
-  </section>
-
-  <section class="section details-section deckled-transition" id="details" aria-labelledby="details-title">
-    <img class="baby-breath-art baby-breath-art--details-top" src="assets/babys-breath.png" alt="" aria-hidden="true" loading="lazy">
-
-
-
-    <div class="details-landscape" aria-hidden="true"></div>
-    <div class="section-inner">
-      <h2 class="script details-script reveal" id="details-title" data-i18n="saveDate">Save the Date</h2>
-      <div class="divider reveal" aria-hidden="true"><span>♡</span></div>
-      <div class="save-date reveal">
-        <span class="save-date-side save-date-weekday" data-i18n="sunday">Sunday</span>
-        <div class="save-date-center">
-          <span class="save-date-day">24</span>
-          <span class="save-date-month" data-i18n="january">January</span>
-          <span class="save-date-year">2027</span>
-          <time class="save-date-time" datetime="2027-01-24T12:00:00+05:30" data-i18n="eventTime">12:00 PM</time>
-        </div>
-      </div>
-      <p class="countdown-heading reveal" data-i18n="countdownIntro">Countdown to our day</p>
-      <div class="countdown reveal" id="countdown" aria-label="Countdown to the engagement" aria-live="off">
-        <div class="count-item">
-          <span class="count-label" data-i18n="days">Days</span>
-          <span class="flip-card"><span class="count-number" id="days">—</span><span class="flip-hinge flip-hinge--left" aria-hidden="true"></span><span class="flip-hinge flip-hinge--right" aria-hidden="true"></span></span>
-        </div>
-        <div class="count-item">
-          <span class="count-label" data-i18n="hours">Hours</span>
-          <span class="flip-card"><span class="count-number" id="hours">—</span><span class="flip-hinge flip-hinge--left" aria-hidden="true"></span><span class="flip-hinge flip-hinge--right" aria-hidden="true"></span></span>
-        </div>
-        <div class="count-item">
-          <span class="count-label" data-i18n="minutes">Minutes</span>
-          <span class="flip-card"><span class="count-number" id="minutes">—</span><span class="flip-hinge flip-hinge--left" aria-hidden="true"></span><span class="flip-hinge flip-hinge--right" aria-hidden="true"></span></span>
-        </div>
-        <div class="count-item">
-          <span class="count-label" data-i18n="seconds">Seconds</span>
-          <span class="flip-card"><span class="count-number" id="seconds">—</span><span class="flip-hinge flip-hinge--left" aria-hidden="true"></span><span class="flip-hinge flip-hinge--right" aria-hidden="true"></span></span>
-        </div>
-      </div>
     </div>
   </section>
 
